@@ -109,13 +109,15 @@
 
         <!-- Data Backup Menu -->
         <div class="relative group">
-          <button class="p-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-300 text-xs transition-all">
+          <button type="button" aria-label="Cài đặt" class="p-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-300 text-xs transition-all">
             ⚙️
           </button>
-          <div class="absolute right-0 mt-2 w-48 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl p-2 hidden group-hover:block z-50">
+          <div class="absolute right-0 top-full pt-2 w-48 hidden group-hover:block group-focus-within:block z-50" onclick="document.activeElement?.blur()">
+          <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl p-2">
             <button onclick="promptEditProfile()" class="w-full text-left px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 rounded-lg">
               ✏️ Sửa Tên & Avatar
             </button>
+            <button id="admin-streak-btn" hidden onclick="AdminTools.setStreak()" class="w-full text-left px-3 py-2 text-xs font-medium text-amber-300 hover:bg-slate-800 rounded-lg">&#128081; Admin: Ch&#7881;nh Streak</button>
             <button onclick="exportData()" class="w-full text-left px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 rounded-lg">
               💾 Sao Lưu Dữ Liệu (JSON)
             </button>
@@ -126,6 +128,7 @@
             <button onclick="resetAllData()" class="w-full text-left px-3 py-2 text-xs font-medium text-rose-400 hover:bg-rose-950/40 rounded-lg">
               ⚠️ Đặt Lại Từ Đầu
             </button>
+          </div>
           </div>
         </div>
 
@@ -801,6 +804,7 @@
   <script src="assets/timer-decor.js"></script>
   <script src="assets/entry-gate.js"></script>
   <script src="assets/leaderboard.js"></script>
+  <script src="assets/admin.js"></script>
   <script src="app.js"></script>
   <script>
     function openAddQuestModal() {

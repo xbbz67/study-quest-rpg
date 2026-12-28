@@ -1680,7 +1680,7 @@ window.addEventListener('DOMContentLoaded', () => {
       checkBuffExpiration();
       saveGameState();
       renderHUD(); renderQuests(); renderShop(); renderRankMilestones();
-      setTimeout(() => window.EntryGate?.accountChanged(), 0);
+      setTimeout(() => { window.EntryGate?.accountChanged(); void window.AdminTools?.refresh(); }, 0);
     }
   }).then(() => window.EntryGate?.boot()).catch(error => {
     window.EntryGate?.boot();
